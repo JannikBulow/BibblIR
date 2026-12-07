@@ -15,6 +15,8 @@ namespace bibblir {
         virtual std::string_view getModuleName() const = 0;
         virtual std::string_view getName() const = 0;
 
+        virtual AbstractClass* getSuperClass() const = 0;
+
         virtual const std::vector<FieldPtr>& getFields() const = 0;
         virtual Field* getField(std::string_view name) const = 0;
         virtual Field* addField(Type* type, std::string name) = 0;

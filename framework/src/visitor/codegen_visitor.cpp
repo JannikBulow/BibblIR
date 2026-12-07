@@ -97,7 +97,7 @@ namespace bibblir {
     }
 
     void CodegenVisitor::visit(Class& clas) {
-        ClassBuilder& classBuilder = mBuilder.addClass(getStringConstant(clas.mName));
+        ClassBuilder& classBuilder = mBuilder.addClass(getStringConstant(clas.mName), getClassInfoConstant(std::string(clas.getSuperClass()->getModuleName()), std::string(clas.getSuperClass()->getName())));
         mClassBuilder = &classBuilder;
 
         for (const auto& field : clas.mFields) {

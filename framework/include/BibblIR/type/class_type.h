@@ -8,10 +8,11 @@
 namespace bibblir {
     class BIBBLIR_EXPORT ClassType : public Type {
     public:
-        ClassType(std::string moduleName, std::string name);
+        ClassType(std::string moduleName, std::string name, ClassType* baseType);
 
         std::string_view getModuleName() const;
         std::string_view getClassName() const;
+        ClassType* getBaseType() const;
 
         ID getID() const override;
 
@@ -20,6 +21,7 @@ namespace bibblir {
     private:
         std::string mModuleName;
         std::string mClassName;
+        ClassType* mBaseType;
     };
 }
 

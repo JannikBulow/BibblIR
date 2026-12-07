@@ -13,10 +13,12 @@ namespace bibblir {
         ExternalClass(const ExternalClass&) = delete;
         ExternalClass& operator=(const ExternalClass&) = delete;
 
-        static ExternalClass* Create(Module& module, std::string moduleName, std::string name);
+        static ExternalClass* Create(Module& module, std::string moduleName, std::string name, AbstractClass* superClass = nullptr);
 
         std::string_view getModuleName() const override;
         std::string_view getName() const override;
+
+        AbstractClass* getSuperClass() const override;
 
         const std::vector<FieldPtr>& getFields() const override;
         Field* getField(std::string_view name) const override;
@@ -33,10 +35,11 @@ namespace bibblir {
     private:
         std::string mModuleName;
         std::string mName;
+        AbstractClass* mSuperClass;
         std::vector<FieldPtr> mFields;
         std::vector<MethodPtr> mMethods;
 
-        ExternalClass(Module& module, std::string moduleName, std::string name);
+        ExternalClass(Module& module, std::string moduleName, std::string name, AbstractClass* superClass);
     };
 }
 

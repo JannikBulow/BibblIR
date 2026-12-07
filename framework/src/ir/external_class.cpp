@@ -12,8 +12,8 @@
 #include <format>
 
 namespace bibblir {
-    ExternalClass* ExternalClass::Create(Module& module, std::string moduleName, std::string name) {
-        ExternalClass* clas = new ExternalClass(module, std::move(moduleName), std::move(name));
+    ExternalClass* ExternalClass::Create(Module& module, std::string moduleName, std::string name, AbstractClass* superClass) {
+        ExternalClass* clas = new ExternalClass(module, std::move(moduleName), std::move(name), superClass);
         module.insertGlobal(GlobalPtr(clas));
         return clas;
     }
@@ -24,6 +24,10 @@ namespace bibblir {
 
     std::string_view ExternalClass::getName() const {
         return mName;
+    }
+
+    AbstractClass* ExternalClass::getSuperClass() const {
+        return mSuperClass;
     }
 
     const std::vector<FieldPtr>& ExternalClass::getFields() const {
@@ -81,10 +85,11 @@ namespace bibblir {
         visitor.visit(*this);
     }
 
-    ExternalClass::ExternalClass(Module& module, std::string moduleName, std::string name)
+    ExternalClass::ExternalClass(Module& module, std::string moduleName, std::string name, AbstractClass* superClass)
         : AbstractClass(module)
         , mModuleName(std::move(moduleName))
-        , mName(std::move(name)) {
+        , mName(std::move(name))
+        , mSuperClass(superClass) {
         mType = ClassType::GetClassType(mModuleName, mName);
     }
 }

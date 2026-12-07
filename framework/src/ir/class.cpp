@@ -9,8 +9,8 @@
 #include <cassert>
 
 namespace bibblir {
-    Class* Class::Create(Module& module, std::string name) {
-        Class* clas = new Class(module, std::move(name));
+    Class* Class::Create(Module& module, std::string name, AbstractClass* superClass) {
+        Class* clas = new Class(module, std::move(name), superClass);
         module.insertGlobal(GlobalPtr(clas));
         return clas;
     }
@@ -70,6 +70,10 @@ namespace bibblir {
         return mName;
     }
 
+    AbstractClass* Class::getSuperClass() const {
+        return mSuperClass;
+    }
+
     std::string Class::identifier() const {
         return mName;
     }
@@ -78,9 +82,10 @@ namespace bibblir {
         visitor.visit(*this);
     }
 
-    Class::Class(Module& module, std::string name)
+    Class::Class(Module& module, std::string name, AbstractClass* superClass)
         : AbstractClass(module)
-        , mName(std::move(name)) {
+        , mName(std::move(name))
+        , mSuperClass(superClass) {
         mType = Type::GetClassType(module.getName(), mName);
     }
 }

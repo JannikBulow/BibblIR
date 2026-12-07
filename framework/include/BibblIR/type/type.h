@@ -10,6 +10,8 @@
 #include <string>
 
 namespace bibblir {
+    class ClassType;
+
     class BIBBLIR_EXPORT Type {
     public:
         enum class ID : uint8_t {
@@ -55,7 +57,7 @@ namespace bibblir {
         static Type* GetBooleanType();
         static Type* GetFunctionType(Type* returnType, const std::vector<Type*>& argumentTypes);
         static Type* GetArrayType(Type* elementType);
-        static Type* GetClassType(std::string moduleName, std::string name);
+        static Type* GetClassType(std::string moduleName, std::string name, ClassType* baseType);
         static Type* GetStringType();
 
     protected:
