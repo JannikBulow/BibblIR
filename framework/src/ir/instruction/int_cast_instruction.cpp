@@ -16,7 +16,7 @@ namespace bibblir {
     }
 
     std::vector<std::reference_wrapper<Value*>> IntCastInstruction::getOperands() {
-        return Instruction::getOperands();
+        return {mValue};
     }
 
     std::string IntCastInstruction::identifier() const {
