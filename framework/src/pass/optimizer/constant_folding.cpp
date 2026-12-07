@@ -267,6 +267,10 @@ namespace bibblir {
 
     }
 
+    void ConstantFoldingPass::visit(ClassCastInstruction& instruction) {
+
+    }
+
     void ConstantFoldingPass::visit(GetElementInstruction& instruction) {
 
     }

@@ -7,6 +7,7 @@
 #include "BibblIR/ir/instruction/binary_instruction.h"
 #include "BibblIR/ir/instruction/branch_instruction.h"
 #include "BibblIR/ir/instruction/call_instruction.h"
+#include "BibblIR/ir/instruction/class_cast_instruction.h"
 #include "BibblIR/ir/instruction/getelement_instruction.h"
 #include "BibblIR/ir/instruction/getmember_instruction.h"
 #include "BibblIR/ir/instruction/int_cast_instruction.h"
@@ -236,6 +237,10 @@ namespace bibblir {
             mStream << instruction.mParameters.back()->identifier();
         }
         mStream << ')';
+    }
+
+    void PrintVisitor::visit(ClassCastInstruction& instruction) {
+        mStream << std::format("{} = classcast {} -> {}", instruction.identifier(), instruction.mValue->identifier(), instruction.mType->getName());
     }
 
     void PrintVisitor::visit(GetElementInstruction& instruction) {

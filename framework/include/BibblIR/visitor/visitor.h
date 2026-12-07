@@ -26,6 +26,7 @@ namespace bibblir {
     class BinaryInstruction;
     class BranchInstruction;
     class CallInstruction;
+    class ClassCastInstruction;
     class GetElementInstruction;
     class GetMemberInstruction;
     class IntCastInstruction;
@@ -64,6 +65,7 @@ namespace bibblir {
         virtual void visit(BinaryInstruction& instruction) = 0;
         virtual void visit(BranchInstruction& instruction) = 0;
         virtual void visit(CallInstruction& instruction) = 0;
+        virtual void visit(ClassCastInstruction& instruction) = 0;
         virtual void visit(GetElementInstruction& instruction) = 0;
         virtual void visit(GetMemberInstruction& instruction) = 0;
         virtual void visit(IntCastInstruction& instruction) = 0;

@@ -10,6 +10,7 @@
 #include "BibblIR/ir/instruction/binary_instruction.h"
 #include "BibblIR/ir/instruction/branch_instruction.h"
 #include "BibblIR/ir/instruction/call_instruction.h"
+#include "BibblIR/ir/instruction/class_cast_instruction.h"
 #include "BibblIR/ir/instruction/getelement_instruction.h"
 #include "BibblIR/ir/instruction/getmember_instruction.h"
 #include "BibblIR/ir/instruction/int_cast_instruction.h"
@@ -445,6 +446,10 @@ namespace bibblir {
         bytecode::Call(*mInstBuilder, reg, *instruction.getCallee()->getEmittedValue(), instruction.getParameters().empty() ? Register(0) : instruction.mVRegRange.front()->toOperand());
 
         instruction.mEmittedValue = reg;
+    }
+
+    void CodegenVisitor::visit(ClassCastInstruction& instruction) {
+        instruction.mEmittedValue = instruction.getEmittedValue();
     }
 
     void CodegenVisitor::visit(GetElementInstruction& instruction) {
