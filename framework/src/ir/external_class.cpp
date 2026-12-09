@@ -2,9 +2,9 @@
 
 #include "BibblIR/ir/external_class.h"
 
-#include "BibblIR/visitor/visitor.h"
-
 #include "BibblIR/type/class_type.h"
+
+#include "BibblIR/visitor/visitor.h"
 
 #include "BibblIR/module.h"
 
@@ -90,6 +90,6 @@ namespace bibblir {
         , mModuleName(std::move(moduleName))
         , mName(std::move(name))
         , mSuperClass(superClass) {
-        mType = ClassType::GetClassType(mModuleName, mName);
+        mType = ClassType::GetClassType(mModuleName, mName, static_cast<ClassType*>(mSuperClass->getType()));
     }
 }
