@@ -450,7 +450,7 @@ namespace bibblir {
     }
 
     void CodegenVisitor::visit(ClassCastInstruction& instruction) {
-        instruction.mEmittedValue = instruction.getEmittedValue();
+        instruction.mEmittedValue = instruction.getValue()->getEmittedValue();
     }
 
     void CodegenVisitor::visit(GetElementInstruction& instruction) {
