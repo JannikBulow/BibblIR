@@ -90,6 +90,6 @@ namespace bibblir {
         , mModuleName(std::move(moduleName))
         , mName(std::move(name))
         , mSuperClass(superClass) {
-        mType = ClassType::GetClassType(mModuleName, mName, static_cast<ClassType*>(mSuperClass->getType()));
+        mType = ClassType::GetClassType(mModuleName, mName, mSuperClass ? static_cast<ClassType*>(mSuperClass->getType()) : nullptr);
     }
 }
