@@ -31,6 +31,7 @@ namespace bibblir {
         : Instruction(parent->getModule(), parent)
         , mValue(value)
         , mValueId(mModule.getNextValueId()) {
+        //TODO: check if cast is legal
         assert(destType->isClassType());
         assert(mValue->getType()->isClassType());
         mType = destType;
