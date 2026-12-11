@@ -20,6 +20,7 @@ namespace bibblir {
     class BinaryInstruction;
     class BranchInstruction;
     class CallInstruction;
+    class ClassCastInstruction;
     class GetElementInstruction;
     class GetMemberInstruction;
     class IntCastInstruction;
@@ -95,7 +96,9 @@ namespace bibblir {
 
         PhiInstruction* createPhi(Type* type);
 
+
         IntCastInstruction* createIntCast(Value* value, Type* destType);
+        ClassCastInstruction* createClassCast(Value* value, ClassType* destType);
 
 
         CallInstruction* createCall(Value* callee, std::vector<Value*> parameters);

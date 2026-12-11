@@ -8,6 +8,7 @@
 #include "BibblIR/ir/instruction/binary_instruction.h"
 #include "BibblIR/ir/instruction/branch_instruction.h"
 #include "BibblIR/ir/instruction/call_instruction.h"
+#include "BibblIR/ir/instruction/class_cast_instruction.h"
 #include "BibblIR/ir/instruction/getelement_instruction.h"
 #include "BibblIR/ir/instruction/getmember_instruction.h"
 #include "BibblIR/ir/instruction/int_cast_instruction.h"
@@ -330,6 +331,14 @@ namespace bibblir {
 
     IntCastInstruction* IRBuilder::createIntCast(Value* value, Type* destType) {
         IntCastInstruction* instruction = new IntCastInstruction(mInsertPoint, value, destType);
+
+        mInsertPoint->insertValue(mInsertAfter, ValuePtr(instruction));
+
+        return instruction;
+    }
+
+    ClassCastInstruction* IRBuilder::createClassCast(Value* value, ClassType* destType) {
+        ClassCastInstruction* instruction = new ClassCastInstruction(mInsertPoint, value, destType);
 
         mInsertPoint->insertValue(mInsertAfter, ValuePtr(instruction));
 
